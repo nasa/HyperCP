@@ -181,14 +181,8 @@ chosen in the Main Window will be read in, subset for the relevant dates/times, 
 object, and carried forward to subsequent levels. If the ancillary data file is very large (e.g. for a whole cruise at 
 high temporal resolution), this process of reading in the text file and subsetting it to the radiometry file can be slow.
 
-- **Rotator Home Angle Offset**: Generally 0. This is the offset between the neutral position of the radiometer suite and
-the bow of the ship. This *should* be zero if the SAS Home Direction was set at the time of data collection in the
-SunTracker as per Satlantic SAT-DN-635. If no SunTracker was used, the offset can be set here if stable (e.g.
-pointing angle on a fixed tower), or in the ancillary data file if changeable in time. Without SunTracker, L1C
-processing will require at a minimum ship heading data in the ancillary file. Then the offset can be given in the
-ancillary file (dynamic) or set here in the GUI (static). *Note: as SeaBASS does not have a field for this angle between
-the instrument and the bow of the ship, the field "relaz" (normally reserved for the relative azimuth between the
-instrument and the sun) is utilized for the angle between the ship heading (NOT COG) and the sensor.*
+- **Rotator Home Angle Offset**: Generally 0, and currently only used in SunTracker systems. This is the offset between the neutral position of the radiometer suite and
+the bow of the ship. This *should* be zero if the SunTracker Home Direction was set at the time of data collection (see, e.g. Satlantic SAT-DN-635).
 
 - **Rotator Delay**: Seconds of data discarded after a SunTracker rotation is detected. Set to 0 to ignore.
 Not an option without SunTracker. **Default: 60 seconds (Vandenberg 2017)**
