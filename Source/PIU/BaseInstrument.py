@@ -100,13 +100,13 @@ class BaseInstrument(ABC):  # Inheriting ABC allows for more function decorators
 
             interpData = None # always interpolate to the slowest intrument to reduce error
             if esLength < liLength and esLength < ltLength:
-                writeLogFileAndPrint(f"ES has fewest records - interpolating to ES. This should raise a red flag; {esLength} records")
+                # writeLogFileAndPrint(f"ES has fewest records - interpolating to ES. This should raise a red flag; {esLength} records")
                 interpData = slice_dtimes_dict['ES']
             elif liLength < ltLength:
-                writeLogFileAndPrint(f"LI has fewest records - interpolating to LI. This should raise a red flag; {liLength} records")
+                # writeLogFileAndPrint(f"LI has fewest records - interpolating to LI. This should raise a red flag; {liLength} records")
                 interpData = slice_dtimes_dict['LI']
             else:
-                writeLogFileAndPrint(f"LT has fewest records (as expected) - interpolating to LT; {ltLength} records")
+                # writeLogFileAndPrint(f"LT has fewest records (as expected) - interpolating to LT; {ltLength} records")
                 interpData = slice_dtimes_dict['LT']
 
         return interpData

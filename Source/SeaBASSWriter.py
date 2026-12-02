@@ -16,19 +16,19 @@ class SeaBASSWriter:
 
     @staticmethod
     def sbFileName(fp,headerBlock,formattedData,dtype):
-        version = SeaBASSHeader.settings["version"]
+        revision = SeaBASSHeader.settings["revision"]
          # Conforms to SeaBASS file names: Experiment_Cruise_Platform_Instrument_YYMMDD_HHmmSS_Level_DataType_Revision
         if ConfigFile.settings['bL2Stations']:
             station = str(headerBlock['station']).replace('.','_')
             outFileName = \
                 (   f"{os.path.split(fp)[0]}/SeaBASS/{headerBlock['experiment']}_{headerBlock['cruise']}_"
                     f"{headerBlock['platform_id']}_{headerBlock['instrument_model']}_{formattedData[0].split(',')[0]}_"
-                    f"{formattedData[0].split(',')[1].replace(':','')}_L2_{dtype}_STATION_{station}_{version}.sb")
+                    f"{formattedData[0].split(',')[1].replace(':','')}_L2_{dtype}_STATION_{station}_{revision}.sb")
         else:
             outFileName = \
             (   f"{os.path.split(fp)[0]}/SeaBASS/{headerBlock['experiment']}_{headerBlock['cruise']}_"
                 f"{headerBlock['platform_id']}_{headerBlock['instrument_model']}_{formattedData[0].split(',')[0]}_"
-                f"{formattedData[0].split(',')[1].replace(':','')}_L2_{dtype}_{version}.sb")
+                f"{formattedData[0].split(',')[1].replace(':','')}_L2_{dtype}_{revision}.sb")
         headerBlock['data_file_name'] = outFileName.rsplit('/', maxsplit=1)[-1]
         return outFileName
 
@@ -243,7 +243,7 @@ class SeaBASSWriter:
         outFile = open(outFileName,'w',newline='\n', encoding="utf-8")
         outFile.write('/begin_header\n')
         for key,value in headerBlock.items():
-            if key != 'comments' and key != 'other_comments' and key != 'version':# and key != 'platform':
+            if key != 'comments' and key != 'other_comments' and key != 'revision':# and key != 'platform':
                 line = f'/{key}={value}\n'
                 outFile.write(line)
             # if key == 'platform':

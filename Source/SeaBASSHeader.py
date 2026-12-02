@@ -19,7 +19,7 @@ class SeaBASSHeader:
     @staticmethod
     def printd():
         print("SeaBASSHeader - Printd")
-        print("version", SeaBASSHeader.settings["version"])
+        print("revision", SeaBASSHeader.settings["revision"])
         print("investigators", SeaBASSHeader.settings["investigators"])
         print("affiliations", SeaBASSHeader.settings["affiliations"])
         print("contact", SeaBASSHeader.settings["contact"])
@@ -74,7 +74,7 @@ class SeaBASSHeader:
     def createDefaultSeaBASSHeader(name):
         # print("SeaBASSHeader - Create Default SeaBASSHeader")
 
-        SeaBASSHeader.settings["version"] = 'R1'
+        SeaBASSHeader.settings["revision"] = 'R1'
         SeaBASSHeader.settings["investigators"] = ''
         SeaBASSHeader.settings["affiliations"] = ''
         SeaBASSHeader.settings["contact"] = ''

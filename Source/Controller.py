@@ -749,7 +749,7 @@ class Controller:
                 # SeaBASSHeader.settings['original_file_name'] = root.attributes['L0_FILENAME']
                 # SeaBASSHeader.settings['original_file_name'] = os.path.split(root.attributes['RAW_FILE_NAME'][-1])
                 SeaBASSHeader.settings['original_file_name'] = root.attributes['RAW_FILE_NAME']
-                if SeaBASSHeader.settings['version'] == 'R0':
+                if SeaBASSHeader.settings['revision'] == 'R0':
                     SeaBASSHeader.settings['data_status'] = 'preliminary'
                 else:
                     SeaBASSHeader.settings['data_status'] = 'final'
