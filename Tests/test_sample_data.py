@@ -2,6 +2,10 @@ import os
 import glob
 import unittest
 
+# Command line usage:
+# python -m unittest Tests.test_sample_data
+#
+# Will run the sample configurations however they were left at run time.
 
 os.environ['HYPERINSPACE_CMD'] = 'TRUE'
 root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir))

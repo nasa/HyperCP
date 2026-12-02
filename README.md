@@ -32,11 +32,11 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  ```
 
-**Main author**: Dirk Aurin, MSU @ NASA Goddard Space Flight Center <dirk.a.aurin@nasa.gov>
+**Main author**: Dirk Aurin @NASA Goddard Space Flight Center <dirk.a.aurin@nasa.gov>
 
-**Co-authors**: Nathan Vandenberg @ UVictoria (in the frame of [PySciDON](https://ieeexplore.ieee.org/abstract/document/8121926)), Juan Ignacio Gossn @ EUMETSAT, Ashley Ramsay @ NPL, Nils Haentjens @ UMaine, Agnieszka Bialek @ NPL, Alexis Deru @ ACRI-ST, Heng Gu @ NOAA, Mohamed Abdelmegid @ NOAA, Raphael Mabit @ UQuebec, Maycira Costa @ UVictoria, Marine Bretagnon @ ACRI-ST, Gabriele Bai @ ACRI-ST
+**Co-authors**: Juan Ignacio Gossn @EUMETSAT, Nathan Vandenberg @UVictoria (in the frame of [PySciDON](https://ieeexplore.ieee.org/abstract/document/8121926)), Ashley Ramsay @NPL, Nils Haentjens @UMaine, Agnieszka Bialek @NPL, Riho Vendt @UTartu, Alexis Deru @ACRI-ST, Heng Gu @NOAA, Mohamed Abdelmegid @NOAA, Tom Jordan @PML, Lisa Calus @MarSens, Raphael Mabit @UQuebec, Maycira Costa @UVictoria, Marine Bretagnon @ACRI-ST, Gabriele Bai @ACRI-ST
 
-**Contact**: Discussions or Issues tab in GitHub, or Dirk Aurin, MSU @ NASA Goddard Space Flight Center <dirk.a.aurin@nasa.gov>, and Juan Ignacio Gossn @ EUMETSAT <JuanIgnacio.Gossn@eumetsat.int>
+**Contact**: Discussions or Issues tab in GitHub, or co-chairs Dirk Aurin <dirk.a.aurin@nasa.gov> and Juan Ignacio Gossn <JuanIgnacio.Gossn@eumetsat.int>
 
 ## Contents:
 ### [Requirements and Installation](#requirements-and-installation)
@@ -48,8 +48,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 
 ## Requirements and Installation
+Unless you are working with a bundled release, HyperCP will require that git, python, and some version of conda (e.g., miniforge3 from [conda-forge](https://conda-forge.org/download/)) is installed on your machine.
 
-### 1. Get the HyperCP repository (see above for bundled releases)
+### 1. Get the HyperCP repository (see above for bundled releases alternative)
 
 Clone this repository (branch: "master") to a convenient directory on your computer:
 
@@ -61,10 +62,6 @@ If you are, or plan to be, a HyperCP Team collaborator, or if you are interested
 
 ### 2. Get the HyperCP environment
 
-HyperCP requires Python 3.X installed on a Linux, MacOS, or Windows computer.
-The <a href='https://www.anaconda.com/'>Anaconda</a> distribution
-(or <a href='https://docs.conda.io/en/latest/miniconda.html'>Miniconda</a>) is encouraged.
-If you are unfamiliar with Anaconda, a nice walkthrough can be found [here](https://youtu.be/YJC6ldI3hWk).
 
 All of the package dependencies are listed in the environment.yml file included with the package. To make sure you have
 all of the necessary dependencies, navigate to the HyperCP directory on command line, type:
@@ -288,7 +285,7 @@ calculation.
 - Level 2 Processing: Data are averaged within optional time interval ensembles prior to calculating the remote sensing
 reflectance within each ensemble.
 
-### Executing HyperCP from the command line
+### Executing HyperCP from a batch script or the command line 
 
 There are a couple of way HyperCP can be run without the GUI. The first (recommended) way is to make a scripted call to the Command class in the Main.py file. This is demonstrated with the [run_Sample_Data.py](run_Sample_Data.py) script provided in the top level of the repository. By copying this file and customizing it for your data (e.g., changing file paths to make your directories), and editing the processing configuration (either in the GUI or manually editting the relevant ./Config/your_Configuration.cfg file) you can use a direct python call to the script to run HyperCP. As demonstrated in the sample script, it can be run for multiple levels and can use multiple core threads to speed up processing.
 
