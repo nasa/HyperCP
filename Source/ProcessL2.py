@@ -1848,7 +1848,7 @@ class ProcessL2:
                 timei = timeStamp[i]
                 if (timei > stopEnsTime) or EndOfFileFlag: # end of ensemble reached
                     if EndOfFileFlag:
-                        stopEnsIndx = len(timeStamp)-1 # File shorter than interval; include all spectra
+                        stopEnsIndx = len(timeStamp) # File shorter than interval; include all spectra
                         if not ProcessL2.ensemblesReflectance(node, sasGroup, referenceGroup, ancGroup,
                                                             uncGroup, esRawGroup,liRawGroup, ltRawGroup,
                                                             sixSGroup, startEnsIndx, stopEnsIndx):
@@ -1860,10 +1860,6 @@ class ProcessL2:
                         stopEnsTime = timei + datetime.timedelta(0,interval) # increment for the next bin loop
                         stopEnsIndx = i # end of the slice is up to and not including...so -1 is not needed
 
-                    if stopEnsTime > endFileTime:
-                        stopEnsTime = endFileTime
-                        EndOfFileFlag = True
-
                     if not ProcessL2.ensemblesReflectance(node, sasGroup, referenceGroup, ancGroup,
                                                             uncGroup, esRawGroup,liRawGroup, ltRawGroup,
                                                             sixSGroup, startEnsIndx, stopEnsIndx):
@@ -1873,11 +1869,7 @@ class ProcessL2:
                         continue # End of ensemble reached. Continue.
                     startEnsIndx = i
 
-                    if EndOfFileFlag:
-                        # No need to continue incrementing; all records captured in one ensemble
-                        break
-
-            # For the rare case where end of record is reached at, but not exceeding, stopEnsTime...
+            # Always process the trailing bin (from the last boundary to the end of the record)
             if not EndOfFileFlag:
                 stopEnsIndx = i+1 # i is the index of end of record; plus one to include i due to -1 list slicing
                 if not ProcessL2.ensemblesReflectance(node, sasGroup, referenceGroup, ancGroup,
