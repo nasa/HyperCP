@@ -7,7 +7,7 @@
 /documents=VIIRS2024_DALEC_Radiometry_Field_Log.xlsx
 /data_type=flow_thru
 /data_status=final
-/station=NA
+/platform_id=RV_Nancy_Foster
 /water_depth=NA
 /data_file_name=VIIRS2024_Ancillary.sb
 /calibration_files=see_documents

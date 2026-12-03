@@ -102,11 +102,11 @@ class GetAnc_credentials:
             credLine = f'machine {specs["URL_string"].split("://")[-1]}'
             os.chmod(credentialsFile, stat.S_IRUSR | stat.S_IWUSR)
 
-            with open(credentialsFile, 'r') as file:
+            with open(credentialsFile, 'r', encoding="utf-8") as file:
                 lines = file.readlines()
 
             lines_to_keep = [line for line in lines if credLine not in line]
-            with open(credentialsFile, 'w') as file:
+            with open(credentialsFile, 'w', encoding="utf-8") as file:
                 file.writelines(lines_to_keep)
 
         return
@@ -134,7 +134,7 @@ class GetAnc_credentials:
                 return False
             else:
                 os.chmod(credentialsFile, stat.S_IRUSR | stat.S_IWUSR)
-                fo = open(credentialsFile)
+                fo = open(credentialsFile, encoding="utf-8")
                 lines = fo.readlines()
                 fo.close()
                 credentialsStored = np.any(['machine %s ' % specs['URL_string'].split('://')[-1] in line for line in lines])
@@ -161,8 +161,9 @@ class GetAnc_credentials:
             raise ValueError(missingCredentials)
 
         # Read credentials, either from json or from netrc (according to "specs")
+        key, secret = None, None
         if credentialsFile.endswith('.json'):
-            with open(credentialsFile, 'r') as file:
+            with open(credentialsFile, 'r', encoding="utf-8") as file:
                 data = json.load(file)
                 key = data[specs['key_string']]
                 secret = data[specs['secret_string']]
@@ -170,7 +171,7 @@ class GetAnc_credentials:
             credLine = f'machine {specs["URL_string"].split("://")[-1]}'
             os.chmod(credentialsFile, stat.S_IRUSR | stat.S_IWUSR)
 
-            with open(credentialsFile, 'r') as file:
+            with open(credentialsFile, 'r', encoding="utf-8") as file:
                 lines = file.readlines()
 
             line_to_keep = [line for line in lines if credLine in line]
@@ -221,18 +222,18 @@ class GetAnc_credentials:
 
         # Save credentials differently if file is JSON or netrc (JSON or netrc according to credentials "specs")
         if credentialsFile.endswith('.json'):
-            with open(credentialsFile, "w") as f:
+            with open(credentialsFile, "w", encoding="utf-8") as f:
                 json.dump(credentials, f, indent=4)
         elif credentialsFile.endswith('netrc'):
             credLine = f'machine {URL_string.split("://")[-1]} {key_string} {key} {secret_string} {secret}\n'
             if not os.path.exists(credentialsFile):
-                with open(credentialsFile, 'w') as fo:
+                with open(credentialsFile, 'w', encoding="utf-8") as fo:
                     fo.write(credLine)
                 fo.close()
                 os.chmod(credentialsFile, stat.S_IRUSR | stat.S_IWUSR)
             else:
                 os.chmod(credentialsFile, stat.S_IRUSR | stat.S_IWUSR)
-                with open(credentialsFile, 'a') as fo:
+                with open(credentialsFile, 'a', encoding="utf-8") as fo:
                     fo.write(credLine)
                 fo.close()
 
@@ -251,6 +252,7 @@ class GetAnc_credentials:
         PyQT_or_Tk: a string, either 'PyQT' or 'Tk' (default='PyQT')
         '''
 
+        result = False
         if PyQT_or_Tk == 'PyQT':
             from PyQt5.QtWidgets import QMessageBox
             msg_box = QMessageBox()
@@ -467,6 +469,7 @@ class GetAnc_credentials:
                 specs['icon_path'] = os.path.join(os.path.dirname(__file__), '%s_logo.png' % credentialsID)
                 GetAnc_credentials.create_popup_Tk(specs)
         else:
-            print("%s: Credentials already available at: %s" % (credentialsID,specs['credentialsFile']))
+            # print("%s: Credentials already available at: %s" % (credentialsID,specs['credentialsFile']))
+            print(f"{credentialsID}: Credentials found in user account")
 
         return

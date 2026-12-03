@@ -293,6 +293,7 @@ class ConfigFile:
         # print("ConfigFile - Delete Config")
         configPath = os.path.join(PATH_TO_CONFIG, filename)
         seabassPath = os.path.join(PATH_TO_CONFIG, filename.split('.')[0], "hdr")
+        calPath = ConfigFile.getCalibrationDirectory()
         if "seaBASSHeaderFileName" in ConfigFile.settings:
             seabassPath = os.path.join(PATH_TO_CONFIG, ConfigFile.settings["seaBASSHeaderFileName"])
             if os.path.isfile(seabassPath):
@@ -303,7 +304,8 @@ class ConfigFile:
             ConfigFile.filename = '' # Blanks out the fields ready for new choice of configs
             MainConfig.settings['cfgFile'] = ''
             os.remove(configPath)
-            shutil.rmtree(ConfigFile.getCalibrationDirectory())
+        if os.path.isdir(calPath):
+            shutil.rmtree(calPath)
 
     @staticmethod
     def getCalibrationDirectory():

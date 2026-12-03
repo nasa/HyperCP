@@ -6,7 +6,7 @@
 /data_status=final
 /experiment=FRM4SOC2
 /cruise=FICE22
-/station=AAOT
+/platform_id=AAOT
 /data_type=above_water
 /documents=FICE22_Ancillary.sb
 /calibration_files=doesntapply.txt

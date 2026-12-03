@@ -540,11 +540,11 @@ class Window(QtWidgets.QWidget):
 
         if self._is_updating_config:
             return
-        
+
         # Secondary echo loop guard
         self._is_updating_config = True
 
-        if self.ancFileDir == "":
+        if self.ancFileDir == "" or self.ancFileLineEdit.text() == "":
             # Reverts to Input directory first
             self.ancFileDir = self.inputDirectory
             # Falls back to ./Data/Sample_Data

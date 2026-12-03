@@ -42,7 +42,7 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
 
         instructionLabel1 = QtWidgets.QLabel(" ENTRIES NOT IN BOLD BELOW CAN BE CAPTURED FROM")
         instructionLabel1a = QtWidgets.QLabel(" THE ANCILLARY SEABASS FILE AND CONFIGURATION")
-        instructionLabel1a = QtWidgets.QLabel(" SET STARRED ENTRIES ONLY IF NOT IN ANCILLARY FILE")
+        instructionLabel1b = QtWidgets.QLabel(" SET STARRED* ENTRIES ONLY IF NOT IN ANCILLARY FILE")
         instructionLabel1_font = instructionLabel1.font()
         instructionLabel1_font.setPointSize(10)
         instructionLabel1_font.setBold(True)
@@ -51,11 +51,15 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         instructionLabel1a_font.setPointSize(10)
         instructionLabel1a_font.setBold(True)
         instructionLabel1a.setFont(instructionLabel1a_font)
+        instructionLabel1b_font = instructionLabel1b.font()
+        instructionLabel1b_font.setPointSize(10)
+        instructionLabel1b_font.setBold(True)
+        instructionLabel1b.setFont(instructionLabel1b_font)
 
-        instructionLabelSub = QtWidgets.QLabel("To match fields to existing SeaBASS entries,")
-        instructionLabelSub1 = QtWidgets.QLabel(
-            "check the 'Lists' pull-down menu<a href=\"https://seabass.gsfc.nasa.gov\"> here</a>.")
-        instructionLabelSub1.setOpenExternalLinks(True)
+        # instructionLabelSub = QtWidgets.QLabel("To match fields to existing SeaBASS entries,")
+        # instructionLabelSub1 = QtWidgets.QLabel(
+        #     "check the 'Lists' pull-down menu<a href=\"https://seabass.gsfc.nasa.gov\"> here</a>.")
+        # instructionLabelSub1.setOpenExternalLinks(True)
 
 
         investigatorsLabel = QtWidgets.QLabel("Investigators", self)
@@ -89,7 +93,6 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
             SeaBASSHeader.settings["platform_id"] = ''
             self.platformLineEdit.setText(str(SeaBASSHeader.settings["platform_id"]))
 
-
         documentsLabel = QtWidgets.QLabel("documents", self)
         documentsLabel_font = documentsLabel.font()
         documentsLabel_font.setBold(True)
@@ -111,23 +114,23 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         self.archiveTypesLineEdit = QtWidgets.QLineEdit(self)
         self.archiveTypesLineEdit.setText(str(SeaBASSHeader.settings["associated_archive_types"]))
 
-        instrument_manufacturerLabel = QtWidgets.QLabel("instrument_manufacturer", self)
-        instrument_manufacturerLabel_font = instrument_manufacturerLabel.font()
-        instrument_manufacturerLabel_font.setBold(True)
-        instrument_manufacturerLabel.setFont(instrument_manufacturerLabel_font)
-        self.instrument_manufacturerLineEdit = QtWidgets.QLineEdit(self)
-        self.instrument_manufacturerLineEdit.setText(str(SeaBASSHeader.settings["instrument_manufacturer"]))
+        # instrument_manufacturerLabel = QtWidgets.QLabel("instrument_manufacturer", self)
+        # instrument_manufacturerLabel_font = instrument_manufacturerLabel.font()
+        # instrument_manufacturerLabel_font.setBold(True)
+        # instrument_manufacturerLabel.setFont(instrument_manufacturerLabel_font)
+        # self.instrument_manufacturerLineEdit = QtWidgets.QLineEdit(self)
+        # self.instrument_manufacturerLineEdit.setText(str(SeaBASSHeader.settings["instrument_manufacturer"]))
 
-        instrument_modelLabel = QtWidgets.QLabel("instrument_model", self)
-        instrument_modelLabel_font = instrument_modelLabel.font()
-        instrument_modelLabel_font.setBold(True)
-        instrument_modelLabel.setFont(documentsLabel_font)
-        self.instrument_modelLineEdit = QtWidgets.QLineEdit(self)
-        self.instrument_modelLineEdit.setText(str(SeaBASSHeader.settings["instrument_model"]))
+        # instrument_modelLabel = QtWidgets.QLabel("instrument_model", self)
+        # instrument_modelLabel_font = instrument_modelLabel.font()
+        # instrument_modelLabel_font.setBold(True)
+        # instrument_modelLabel.setFont(documentsLabel_font)
+        # self.instrument_modelLineEdit = QtWidgets.QLineEdit(self)
+        # self.instrument_modelLineEdit.setText(str(SeaBASSHeader.settings["instrument_model"]))
 
-        calibration_dateLabel = QtWidgets.QLabel("calibration_date (YYYYMMDD)", self)
-        self.calibration_dateLineEdit = QtWidgets.QLineEdit(self)
-        self.calibration_dateLineEdit.setText(str(SeaBASSHeader.settings["calibration_date"]))
+        # calibration_dateLabel = QtWidgets.QLabel("calibration_date (YYYYMMDD)", self)
+        # self.calibration_dateLineEdit = QtWidgets.QLineEdit(self)
+        # self.calibration_dateLineEdit.setText(str(SeaBASSHeader.settings["calibration_date"]))
 
         # # These will always be refreshed from the ConfigFile
         # SeaBASSHeader.refreshCalibrationFiles()
@@ -182,10 +185,10 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         self.secchi_depthLineEdit.setText(str(SeaBASSHeader.settings["secchi_depth"]))
         # self.secchi_depthLineEdit.setValidator(doubleValidator)
 
-        stationLabel = QtWidgets.QLabel("station*", self)
-        stationLabel_font = stationLabel.font()
-        stationLabel_font.setBold(True)
-        stationLabel.setFont(stationLabel_font)
+        stationLabel = QtWidgets.QLabel("station* (anc. value if extracted)", self)
+        # stationLabel_font = stationLabel.font()
+        # stationLabel_font.setBold(True)
+        # stationLabel.setFont(stationLabel_font)
         self.stationLineEdit = QtWidgets.QLineEdit(self)
         self.stationLineEdit.setText(str(SeaBASSHeader.settings["station"]))
 
@@ -280,14 +283,15 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
 
         VBox1.addWidget(instructionLabel1)
         VBox1.addWidget(instructionLabel1a)
+        VBox1.addWidget(instructionLabel1b)
 
         HBoxrevision = QtWidgets.QHBoxLayout()
         HBoxrevision.addWidget(revisionLabel)
         HBoxrevision.addWidget(self.revisionLineEdit)
         VBox1.addLayout(HBoxrevision)
 
-        VBox1.addWidget(instructionLabelSub)
-        VBox1.addWidget(instructionLabelSub1)
+        # VBox1.addWidget(instructionLabelSub)
+        # VBox1.addWidget(instructionLabelSub1)
 
         # Horizontal Box
         HBox1 = QtWidgets.QHBoxLayout()
@@ -335,20 +339,20 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         HBox33.addWidget(self.archiveTypesLineEdit)
         VBox1.addLayout(HBox33)
 
-        HBox27 = QtWidgets.QHBoxLayout()
-        HBox27.addWidget(instrument_manufacturerLabel)
-        HBox27.addWidget(self.instrument_manufacturerLineEdit)
-        VBox1.addLayout(HBox27)
+        # HBox27 = QtWidgets.QHBoxLayout()
+        # HBox27.addWidget(instrument_manufacturerLabel)
+        # HBox27.addWidget(self.instrument_manufacturerLineEdit)
+        # VBox1.addLayout(HBox27)
 
-        HBox28 = QtWidgets.QHBoxLayout()
-        HBox28.addWidget(instrument_modelLabel)
-        HBox28.addWidget(self.instrument_modelLineEdit)
-        VBox1.addLayout(HBox28)
+        # HBox28 = QtWidgets.QHBoxLayout()
+        # HBox28.addWidget(instrument_modelLabel)
+        # HBox28.addWidget(self.instrument_modelLineEdit)
+        # VBox1.addLayout(HBox28)
 
-        HBox29 = QtWidgets.QHBoxLayout()
-        HBox29.addWidget(calibration_dateLabel)
-        HBox29.addWidget(self.calibration_dateLineEdit)
-        VBox1.addLayout(HBox29)
+        # HBox29 = QtWidgets.QHBoxLayout()
+        # HBox29.addWidget(calibration_dateLabel)
+        # HBox29.addWidget(self.calibration_dateLineEdit)
+        # VBox1.addLayout(HBox29)
 
         HBox10 = QtWidgets.QHBoxLayout()
         HBox10.addWidget(calibration_filesLabel)
@@ -394,7 +398,7 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         HBox6.addWidget(stationLabel)
         HBox6.addWidget(self.stationLineEdit)
         VBox1.addLayout(HBox6)
-        
+
         ##############
         VBox2 = QtWidgets.QVBoxLayout()
         #############
@@ -734,9 +738,9 @@ class SeaBASSHeaderWindow(QtWidgets.QDialog):
         # SeaBASSHeader.settings["wave_height"] = self.wave_heightLineEdit.text()
         # SeaBASSHeader.settings["secchi_depth"] = self.secchi_depthLineEdit.text()
 
-        SeaBASSHeader.settings["instrument_manufacturer"] = self.instrument_manufacturerLineEdit.text()
-        SeaBASSHeader.settings["instrument_model"] = self.instrument_modelLineEdit.text()
-        SeaBASSHeader.settings["calibration_date"] = self.calibration_dateLineEdit.text()
+        # SeaBASSHeader.settings["instrument_manufacturer"] = self.instrument_manufacturerLineEdit.text()
+        # SeaBASSHeader.settings["instrument_model"] = self.instrument_modelLineEdit.text()
+        # SeaBASSHeader.settings["calibration_date"] = self.calibration_dateLineEdit.text()
 
         # SeaBASSHeader.settings["data_file_name"] = self.data_file_nameLineEdit.text()
         # SeaBASSHeader.settings["original_file_name"] = self.original_file_nameLineEdit.text()

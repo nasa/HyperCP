@@ -99,12 +99,12 @@ class SeaBASSHeader:
         SeaBASSHeader.settings["data_type"] = 'above_water'
         SeaBASSHeader.settings["data_status"] = ''
 
-        SeaBASSHeader.settings["water_depth"] = 'NA'
+        SeaBASSHeader.settings["water_depth"] = '-9999'
         SeaBASSHeader.settings["measurement_depth"] = '0'
-        SeaBASSHeader.settings["cloud_percent"] = 'NA'
-        SeaBASSHeader.settings["wave_height"] = 'NA'
-        SeaBASSHeader.settings["secchi_depth"] = 'NA'
-        SeaBASSHeader.settings["wind_speed"] = 'NA'
+        SeaBASSHeader.settings["cloud_percent"] = '-9999'
+        SeaBASSHeader.settings["wave_height"] = '-9999'
+        SeaBASSHeader.settings["secchi_depth"] = '-9999'
+        SeaBASSHeader.settings["wind_speed"] = '-9999'
 
         SeaBASSHeader.settings["station"] = ''
         SeaBASSHeader.settings["data_file_name"] = ''
@@ -351,4 +351,4 @@ class SeaBASSHeader:
             # files = []
             # for sensors in ConfigFile.settings['neededCalCharsFRM']:
             #     files.append(f'{RADCALFILE}')
-        
+

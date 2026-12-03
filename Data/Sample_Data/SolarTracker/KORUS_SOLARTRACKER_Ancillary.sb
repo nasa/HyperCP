@@ -4,6 +4,7 @@
 /contact=dirk.a.aurin@nasa.gov
 /experiment=KORUS
 /cruise=KR_2016
+/platform_id=RV_Onnuri
 /documents=KORUS_Onnuri_Location_AWS_noblanks.xlsm,KORUS_flow_thru.xlsx,KORUS_seabass_synthesis.xlsx
 /data_type=above_water
 /data_status=preliminary
