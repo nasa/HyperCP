@@ -1,5 +1,5 @@
 {
-    "version": "R1",
+    "revision": "R1",
     "investigators": "Giorgio_DallOlmo",
     "affiliations": "Plymouth_Marine_Laboratory",
     "contact": "gdal@pml.ac.uk",
@@ -7,7 +7,7 @@
     "cruise": "FICE22",
     "platform_id": "AAOT",
     "documents": "README.md",
-    "associated_archives": "FRM4SOC2_FICE22_L2_HDF_associated.tgz",
+    "associated_archives": "FRM4SOC2_FICE22_L2_HDF_associated.tgz,FRM4SOC2_FICE22_Reports_associated.tgz",
     "associated_archive_types": "hypercp_l2_hdf,metadata",
     "instrument_manufacturer": "TriOS",
     "instrument_model": "RAMSES",

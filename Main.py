@@ -558,7 +558,7 @@ class Window(QtWidgets.QWidget):
             # options=self.options
         )
         if any(fnames):
-            print(fnames)
+            print(f'Ancillary file added: {fnames[0][0]}')
             ancDir = os.path.split(fnames[0][0])[0]
             ancFile = os.path.split(fnames[0][0])[1]
             if PATH_TO_DATA in ancDir:

@@ -1114,6 +1114,9 @@ class ConfigWindow(QtWidgets.QDialog):
         self.l1aqcSunTrackerLabel.setDisabled(False)
         self.l1aqcSunTrackerCheckBox.setDisabled(False)
         self.l1aqcFilterRelAzLabel.setDisabled(False)
+        self.l1aqcFilterRelAzCheckBox.setDisabled(False)
+        self.l1aqcRelAzMinLineEdit.setDisabled(False)
+        self.l1aqcRelAzMaxLineEdit.setDisabled(False)
         self.l1aqcSunTrackerCheckBox.setDisabled(False)
         self.l1aqcRotatorAngleLabel.setDisabled(False)
         self.l1bqcLtUVNIRLabel.setDisabled(False)
@@ -1145,7 +1148,7 @@ class ConfigWindow(QtWidgets.QDialog):
         self.l2PlotLiCheckBox.setDisabled(False)
         self.l2PlotLtLabel.setDisabled(False)
         self.l2PlotLtCheckBox.setDisabled(False)
-        
+
         self.SVARadioButtonDefault.setDisabled(False)
         self.SVARadioButton30.setDisabled(False)
         self.l2PercentLtLabel.setDisabled(False)
