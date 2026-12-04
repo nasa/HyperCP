@@ -581,12 +581,9 @@ class PIUDataStore:
             writeLogFileAndPrint(f"{instrument} not yet implemented")
             raise NotImplementedError
 
-        cal_date  = dt.strptime(root.getGroup(calDate_string).attributes['CalibrationDate'], "%Y%m%d%H%M%S")
-        meas_date = dt.strptime(self.cast.rsplit('_',maxsplit=1)[-1], "%Y%m%d%H%M%S")
-        deltaTCal = meas_date - cal_date
-
-        stab_unc = np.abs(int(deltaTCal.days)/365) * 0.01  # ignoring leap years
-        self.uncs[s]['stab'] = np.ones(255, dtype=float) * stab_unc # 1% stability uncertainty estimate for class based
+        # stability during a year = 1%, but this is a rectangular probability distribution,
+        # thus the correct standard uncertainty is 1/sqrt(12)
+        self.uncs[s]['stab'] = np.ones(255, dtype=float) * 0.01/np.sqrt(12) # 0.3% uncertany due to radiometric instability  estimate for class based
 
         self.uncs[s]['stray'] = self.extract_unc_from_grp(inpt, f"{s}_STRAYDATA_CAL", '1')
         # BUG: clipSL breaks the PIU mean_val to uncertainty comparison in MCP
