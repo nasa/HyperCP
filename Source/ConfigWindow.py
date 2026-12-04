@@ -25,6 +25,7 @@ class ConfigWindow(QtWidgets.QDialog):
         self.name = name
         self.newName = ''
         self.inputDirectory = inputDir
+
         self.initUI()
 
 
