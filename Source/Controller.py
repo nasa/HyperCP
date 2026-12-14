@@ -217,7 +217,7 @@ class Controller:
 
         # Settings from Config file
         print("Apply ConfigFile settings")
-        print("calibrationMap keys:", calibrationMap.keys())
+        # print("calibrationMap keys:", calibrationMap.keys())
         # print("config keys:", calFiles.keys())
 
         for key in list(calibrationMap.keys()):

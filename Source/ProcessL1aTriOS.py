@@ -404,7 +404,7 @@ class ProcessL1aTriOS:
         if name is None:
             print('Error in naming convention of raw file. Unable to load calibration file.')
             return None,None
-        print('Formatting ' + str(name) + ' Data')
+        # print('Formatting ' + str(name) + ' Data')
         # Extract measurement type from config file
         with open(configPath, 'r', encoding="utf-8") as fc:
             text = fc.read()

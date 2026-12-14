@@ -11,7 +11,7 @@
     "associated_archive_types": "hypercp_l2_hdf,metadata",
     "instrument_manufacturer": "IMO",
     "instrument_model": "DALEC",
-    "calibration_date": "20250613",
+    "calibration_date": "20240507",
     "calibration_files": "DALEC_0012_2024_05_07_V3b.cal,CP_DAL_0012_144461_RADCAL_20250613120329.TXT,CP_DAL_0012_152240_RADCAL_20250613144539.TXT,CP_DAL_0012_159828_RADCAL_20250613143634.TXT",
     "data_type": "above_water",
     "data_status": "final",

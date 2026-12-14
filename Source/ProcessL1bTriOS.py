@@ -333,7 +333,7 @@ class ProcessL1bTriOS:
         elif ConfigFile.settings["fL1bCal"] == 3:
             node.attributes['CAL_TYPE'] = 'FRM-Full'
 
-        logging.writeLogFileAndPrint(f"ProcessL1bTriOS.processL1b: {timestr}")
+        # logging.writeLogFileAndPrint(f"ProcessL1bTriOS.processL1b: {timestr}")
 
         # Retain L1BQC data for L2 instrument uncertainty analysis
         for gp in node.groups:

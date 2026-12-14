@@ -354,7 +354,7 @@ class ProcessL1aDALEC:
                 # Non-data lines are often settings updates.
                 skiprows.append(index)
                 # print("Bad data line: "+str(index))
-                print(f'Status update: {line}')
+                # print(f'Status update: {line}')
             index = index + 1
 
         file_dat.close()

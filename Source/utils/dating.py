@@ -444,10 +444,20 @@ def findGaps_dateTime(DT1,DT2,threshold):
     tThreshold = timedelta(seconds=threshold)
 
     # See below for faster conversions
-    np_dTT = np.array(DT2, dtype=np.datetime64)
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore", 
+            message="no explicit representation of timezones available for np.datetime64"
+        )
+        np_dTT = np.array(DT2, dtype=np.datetime64)
     np_dTT.sort()
 
-    np_dTM = np.array(DT1, dtype=np.datetime64)
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore", 
+            message="no explicit representation of timezones available for np.datetime64"
+        )
+        np_dTM = np.array(DT1, dtype=np.datetime64)
     pos = np.searchsorted(np_dTT, np_dTM, side='right')
 
     # Consider the 3 items close the the position found.

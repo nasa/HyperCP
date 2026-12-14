@@ -78,6 +78,7 @@ class TestInsituMarineOpticsDALEC(unittest.TestCase):
         # Load files to process
         self.path_to_data = os.path.join(root, 'Data', 'Sample_Data', 'DALEC')
         self.anc_filename = os.path.join(self.path_to_data, 'VIIRS2024_DALEC_Ancillary.sb')
+        # print(f'Ancillary FILE: {self.anc_filename}\n\n')
         self.cfg_filename = os.path.join(root, 'Config', 'sample_DALEC.cfg')
         self.files = sorted(glob.glob(os.path.join(self.path_to_data, 'RAW', '*.TXT')))
 
