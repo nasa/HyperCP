@@ -28,6 +28,7 @@
 /Bundled/
 Data/FidRadDB/SeaBird/*
 Data/FidRadDB/TriOS/*
+Data/FidRadDB/DALEC/*
 !Data/FidRadDB/SeaBird/*488*
 !Data/FidRadDB/SeaBird/*385*
 !Data/FidRadDB/SeaBird/*386*
@@ -35,6 +36,7 @@ Data/FidRadDB/TriOS/*
 !Data/FidRadDB/TriOS/*8329*_2022*
 !Data/FidRadDB/TriOS/*8595*_2022*
 !Data/FidRadDB/TriOS/*8831*_2024*
+!Data/FidRadDB/TriOS/*_0012_*
 Data/Zhang_rho_db.mat
 Data/Zhang_rho_db_expanded.mat
 Data/Zhang_rho_LUT.nc
