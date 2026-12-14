@@ -1,6 +1,7 @@
 '''################################# DATETIME ORIENTED #################################'''
 
 from datetime import datetime, timedelta, timezone
+import warnings
 import pytz
 import numpy as np
 
@@ -489,7 +490,12 @@ def sortDateTime(group):
     if group.id != "SOLARTRACKER_STATUS" and group.id != "CAL_COEF":
         timeStamp = group.getDataset("DATETIME").data
         tz = pytz.timezone('UTC')
-        np_dT = np.array(timeStamp, dtype=np.datetime64)
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore", 
+                message="no explicit representation of timezones available for np.datetime64"
+            )
+            np_dT = np.array(timeStamp, dtype=np.datetime64)
         sortIndex = np.argsort(np_dT)
         np_dT_sorted = np_dT[sortIndex]
         datetime_list = np_dT_sorted.astype('datetime64[us]').tolist()

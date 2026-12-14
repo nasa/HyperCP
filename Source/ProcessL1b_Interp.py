@@ -456,10 +456,10 @@ class ProcessL1b_Interp:
 
         xDatetime = xData.data["Datetime"].tolist()
         yDatetime = yData.data["Datetime"].tolist()
-        print('Interpolating '+str(len(xDatetime))+' timestamps from '+\
-            str(min(xDatetime))+' to '+str(max(xDatetime)))
-        print('           To '+str(len(yDatetime))+' timestamps from '+\
-            str(min(yDatetime))+' to '+str(max(yDatetime)))
+        # print('Interpolating '+str(len(xDatetime))+' timestamps from '+\
+        #     str(min(xDatetime))+' to '+str(max(xDatetime)))
+        # print('           To '+str(len(yDatetime))+' timestamps from '+\
+        #     str(min(yDatetime))+' to '+str(max(yDatetime)))
 
         if comparing.hasNan(xData):
             frameinfo = getframeinfo(currentframe())

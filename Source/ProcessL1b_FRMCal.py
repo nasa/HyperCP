@@ -137,9 +137,9 @@ class ProcessL1b_FRMCal:
 
             # Determine the number of workers to use
             num_workers = os.cpu_count()
-            logging.info(f"Running on {num_workers} threads")
+            # logging.info(f"Running on {num_workers} threads")
             iterations_per_worker = len(wvl) // num_workers
-            logging.info(f"{iterations_per_worker} iteration per threads")
+            # logging.info(f"{iterations_per_worker} iteration per threads")
 
             # Create the function for 6s that will be run by each worker
             def run_model_and_accumulate(
