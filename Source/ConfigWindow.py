@@ -1176,7 +1176,8 @@ class ConfigWindow(QtWidgets.QDialog):
 
         elif CurrentSensor.lower() == "trios es only":
             comboList = ['ES']
-            self.calibrationFrameTypeComboBox.clear()
+            ConfigFile.settings["bL2EnablePercentLt"] = 0
+            self.l2EnablePercentLtCheckBox.setChecked(False)
             self.calibrationFrameTypeComboBox.addItems(comboList)
 
             self.l1aqcSunTrackerLabel.setDisabled(True)
