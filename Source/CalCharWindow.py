@@ -139,12 +139,12 @@ class CalCharWindow(QtWidgets.QDialog):
         self.FullCalRadioButton.setAutoExclusive(False)
         self.FullCalRadioButton.clicked.connect(self.FullCalRadioButtonClicked)
 
-        # Disable FRM regimes for DALEC for the moment.
-        if ConfigFile.settings['SensorType'].lower() == 'dalec':
-            self.ClassCalRadioButton.setDisabled(True)
-            # NOTE: Temporary until Sensor-Specific regime is complete.
-            self.FullCalRadioButton.setDisabled(True)
-            ConfigFile.settings["fL1bCal"] = 1
+        # # Disable FRM regimes for DALEC for the moment.
+        # # NOTE: Temporary until Sensor-Specific regime is complete.
+        # if ConfigFile.settings['SensorType'].lower() == 'dalec':
+        #     self.ClassCalRadioButton.setDisabled(True)
+        #     self.FullCalRadioButton.setDisabled(True)
+        #     ConfigFile.settings["fL1bCal"] = 1
 
 
         # Define which radio button is checked at initialisation

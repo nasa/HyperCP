@@ -1719,21 +1719,21 @@ class ConfigWindow(QtWidgets.QDialog):
             ConfigFile.settings["bL2EnablePercentLt"] = 1
 
     def l2RhoRadioButtonM99Clicked(self):
-            # If switching from B26, restore RelAz L1AQC thresholds to defaults
-            if ConfigFile.settings["bL2B26Rho"] ==1:
-                ConfigFile.settings["fL1aqcRelAzMin"] = 87
-                ConfigFile.settings["fL1aqcRelAzMax"] = 138
-                self.l1aqcRelAzMinLineEdit.setText(str(ConfigFile.settings["fL1aqcRelAzMin"]))
-                self.l1aqcRelAzMaxLineEdit.setText(str(ConfigFile.settings["fL1aqcRelAzMax"]))
-            self.RhoRadioButton3C.setChecked(False)
-            self.RhoRadioButtonZ17.setChecked(False)
-            self.RhoRadioButtonM99.setChecked(True)
-            self.RhoRadioButtonB26.setChecked(False)
-            ConfigFile.settings["bL23CRho"] = 0
-            ConfigFile.settings["bL2Z17Rho"] = 0
-            ConfigFile.settings["bL2M99Rho"] = 1
-            ConfigFile.settings["bL2B26Rho"] = 0
-            self.l2RhoUpdate()
+        # If switching from B26, restore RelAz L1AQC thresholds to defaults
+        if ConfigFile.settings["bL2B26Rho"] ==1:
+            ConfigFile.settings["fL1aqcRelAzMin"] = 87
+            ConfigFile.settings["fL1aqcRelAzMax"] = 138
+            self.l1aqcRelAzMinLineEdit.setText(str(ConfigFile.settings["fL1aqcRelAzMin"]))
+            self.l1aqcRelAzMaxLineEdit.setText(str(ConfigFile.settings["fL1aqcRelAzMax"]))
+        self.RhoRadioButton3C.setChecked(False)
+        self.RhoRadioButtonZ17.setChecked(False)
+        self.RhoRadioButtonM99.setChecked(True)
+        self.RhoRadioButtonB26.setChecked(False)
+        ConfigFile.settings["bL23CRho"] = 0
+        ConfigFile.settings["bL2Z17Rho"] = 0
+        ConfigFile.settings["bL2M99Rho"] = 1
+        ConfigFile.settings["bL2B26Rho"] = 0
+        self.l2RhoUpdate()
 
     def l2RhoRadioButtonZhangClicked(self):
         # If switching from B26, restore RelAz L1AQC thresholds to defaults
