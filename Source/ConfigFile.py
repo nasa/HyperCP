@@ -147,7 +147,7 @@ class ConfigFile:
 
         ConfigFile.settings["fL2SVA"] = 40 # Sensor viewing angle. 30 or 40 deg.
         ConfigFile.settings["bL2Stations"] = 0
-        ConfigFile.settings["fL2TimeInterval"] = 300
+        ConfigFile.settings["fL2TimeInterval"] = 300 # 5-minutes best. 60-second minimum
         ConfigFile.settings["bL2EnablePercentLt"] = 1
         ConfigFile.settings["fL2PercentLt"] = 10 # 5% Hooker et al. 2002, Hooker and Morel 2003; <10% IOCCG Protocols
 

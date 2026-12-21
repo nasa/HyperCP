@@ -394,8 +394,11 @@ class ConfigWindow(QtWidgets.QDialog):
             self.l2StationsCheckBox.setChecked(True)
 
         #   L2 Time Average Rrs
-        l2TimeIntervalLabel = QtWidgets.QLabel("  Ensemble Interval (secs; 0=None)", self)
+        l2TimeIntervalLabel = QtWidgets.QLabel("  Ensemble Interval (secs; min. 60)", self)
         self.l2TimeIntervalLineEdit = QtWidgets.QLineEdit(self)
+        if ConfigFile.settings["fL2TimeInterval"] < 60 or int(self.l2TimeIntervalLineEdit.text()) < 60:
+            print('###### Ensemble length is too short. Adjusting to 60 seconds.')
+            ConfigFile.settings["fL2TimeInterval"] = 60
         self.l2TimeIntervalLineEdit.setText(str(ConfigFile.settings["fL2TimeInterval"]))
         self.l2TimeIntervalLineEdit.setValidator(intValidator)
 
@@ -2078,6 +2081,9 @@ class ConfigWindow(QtWidgets.QDialog):
         ConfigFile.settings["fL1bqcRainfallHumidityFlag"] = float(self.l1bqcRainfallHumidityFlagLineEdit.text())
 
         ConfigFile.settings["bL2Stations"] = int(self.l2StationsCheckBox.isChecked())
+        if ConfigFile.settings["fL2TimeInterval"] < 60 or int(self.l2TimeIntervalLineEdit.text()) < 60:
+            print('###### Ensemble length is too short. Adjusting to 60 seconds.')
+            self.l2TimeIntervalLineEdit.setText(str(60))
         ConfigFile.settings["fL2TimeInterval"] = int(self.l2TimeIntervalLineEdit.text())
         ConfigFile.settings["bL2EnablePercentLt"] = int(self.l2EnablePercentLtCheckBox.isChecked())
         ConfigFile.settings["fL2PercentLt"] = float(self.l2PercentLtLineEdit.text())
