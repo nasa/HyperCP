@@ -232,7 +232,10 @@ class BaseInstrument(ABC):  # Inheriting ABC allows for more function decorators
                 ]  # stores arguments for lightdarkstats method - this is necessary because abstract methods may have different input arguments
                 stats[s_type] = self.lightDarkStats(*[a for a in args if a is not None])  # calls self.lightDarkStats -
                 # should call abstracted method will return error if used directly from BaseInstrument and not child class
-            except (ValueError, IndexError, KeyError):
+            # except (ValueError, IndexError, KeyError):
+            except (ValueError, IndexError, KeyError) as e:
+                error_type = type(e).__name__
+                print(f"An error occurred -> Type: {error_type}, Value: {e}")
                 # catches errors and reports it to pdf
                 writeLogFileAndPrint("Could not generate statistics for the ensemble")
                 return False

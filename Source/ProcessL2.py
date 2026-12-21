@@ -1214,6 +1214,7 @@ class ProcessL2:
         # y=list(range(0,len(first_band_values)))
 
         stats = False
+        tooFewSpectra = False
         while percent_lt <= 100:
             # Changed to 100% (no glitter filter) to allow sparser data to be processed
             # Discussed at HCP meeting on 10/06/2026 - it is desirable that `fallback' values of percent_lt
@@ -1228,34 +1229,50 @@ class ProcessL2:
                 # Protocols pretty clearly state to average the ir/radiances first, then calculate the Rrs...as done here.
                 nSpecEnd = round(nSpecStart * percent_lt / 100)
                 # There are sometimes only a small number of spectra in the slice,
-                #  so the percent Lt estimation becomes highly questionable and is overridden here.
-                if nSpecStart <= 5 or nSpecEnd == 0:
-                    nSpecEnd = nSpecStart  # if only 5 or fewer records retained, use them all...
-                if nSpecEnd > 1:
+                #  so the percent Lt estimation becomes highly questionable and is overridden here to increment %Lt upward by 10% increments
+                # if nSpecStart <= 5 or nSpecEnd == 0:
+                #     # NOTE: This is for 5 or fewer spectra in the ensemble PRIOR to taking the darkest X% of Lt.
+                #     # Only incrementing to >80% of spectra can work. We could override here, or allow for the incrementation....
+                #     nSpecEnd = nSpecStart  # if only 5 or fewer records retained, use them all...
+
+                # if nSpecEnd > 1:
+                if nSpecEnd > 3:
+                    tooFewSpectra = False
                     lt780 = ProcessL2.interpolateColumn(data_slice['LT'], 780.0)
                     index = np.argsort(lt780)
                     y = index[:nSpecEnd]
                     logging.writeLogFileAndPrint(f"{nSpecEnd} spectra remaining in slice to average after filtering to lowest {percent_lt}%.")
                 else:
-                    logging.writeLogFileAndPrint(f"{nSpecEnd} spectra remaining after filtering to lowest {percent_lt}%. ABORT ENSEMBLE.")
-                    return False
+                    logging.writeLogFileAndPrint(f"{nSpecEnd} spectra remaining after filtering to lowest {percent_lt}%. Abort and rerun the ensemble.")
+                    tooFewSpectra = True
             else:
                 nSpecEnd = nSpecStart
 
             stats = sensor.generateSensorStats(node, sensor_type, raw_groups, raw_slices, wavelengths, y)
 
-            if isinstance(stats, bool):
+            # In case of too few spectra in the ensemble or failure of stats
+            # if isinstance(stats, bool) or tooFewSpectra:
+            if tooFewSpectra:
                 percent_lt += 10
                 percentLtattr[attrEnsInd-1] = str(percent_lt)
                 logging.writeLogFileAndPrint("***Warning***")
                 logging.writeLogFileAndPrint(
                     f"ProcessL2.ensemblesReflectance: too few scans after glitter removal - iterating percent_lt to {percent_lt}")
+            
+            if isinstance(stats, bool):
+                logging.writeLogFileAndPrint("***Error***")
+                logging.writeLogFileAndPrint(
+                    f"ProcessL2.ensemblesReflectance: Ensemble statistics failure.")
+                return False
             else:
                 percentLtattr[attrEnsInd-1] = str(percent_lt)
                 for sensor_name, sensor_stats in stats.items():
                     if np.any(sensor_stats['ave_Light'] < 0):
                         print(f'WARNING: negative {sensor_name} stats')
+
+                # Exit the %Lt iteration:
                 break
+        
         if ((isinstance(stats, bool) and stats is False) or  # possibly unnecessary - if stats is not an array then the process failed
                 not all([v for v in stats.values()])):  # check if stats was generated and return False if not
             logging.writeLogFileAndPrint("statistics not (fully) generated")
@@ -1750,6 +1767,13 @@ class ProcessL2:
         dating.rawDataAddDateTime(rootCopy) # For L1AQC data carried forward
         dating.rootAddDateTimeCol(rootCopy)
 
+        #BUG This should not be necessary as the L1AQC data were checked for chronology in L1AQC. 
+        #   Encountered repeated timestamps in VIIRS2026_pySAS
+        for gp in rootCopy.groups:
+            if '_L1AQC' in gp.id:
+                print(gp.id)
+                gp = dating.sortDateTime(gp)
+
         ###############################################################################
         #
         # Stations
@@ -1818,6 +1842,7 @@ class ProcessL2:
                         HyperOCRUtils.darkToLightTimer(ltRawGroup, 'LT')]):
                 logging.writeLogFileAndPrint("failed to interpolate dark data to light data timer")
         if interval == 0:
+            # NOTE: This option is no longer permitted due to the lack of environmental perturbation uncertainty calculation.
             # Here, take the complete time series
             print("No time binning. This can take a moment.")
             progressBar = tqdm(total=esLength, unit_scale=True, unit_divisor=1)
@@ -1986,7 +2011,7 @@ class ProcessL2:
                     node.attributes[f'{grp.id}_STOP_PIXEL'] = grp.attributes['CAL_STOP']
                     node.attributes[f'{grp.id}_CalFileName'] = grp.attributes['CalFileName']
                     # if ConfigFile.settings['SensorType'].lower() != 'sorad':
-                    node.attributes[f'{grp.id}_CalibrationDate'] = grp.attributes['CalibrationDate'] 
+                    node.attributes[f'{grp.id}_CalibrationDate'] = grp.attributes['CalibrationDate']
 
         # Process stations, ensembles to reflectances, OC prods, etc.
         if not ProcessL2.stationsEnsemblesReflectance(node, root,station):

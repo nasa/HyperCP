@@ -688,7 +688,7 @@ class ProcessL1bqc:
         ''' Fill in ancillary data with models as needed. Run QC on L1B for wind, SZA,
             spectral outliers, and meteorological filters (experimental).'''
 
-        # For completeness, flip datasets into colums in all groups
+        # For completeness, flip datasets into columns in all groups
         for grp in node.groups:
             for ds in grp.datasets:
                 # print (grp.id, ds)
