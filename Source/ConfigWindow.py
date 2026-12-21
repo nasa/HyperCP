@@ -396,7 +396,7 @@ class ConfigWindow(QtWidgets.QDialog):
         #   L2 Time Average Rrs
         l2TimeIntervalLabel = QtWidgets.QLabel("  Ensemble Interval (secs; min. 60)", self)
         self.l2TimeIntervalLineEdit = QtWidgets.QLineEdit(self)
-        if ConfigFile.settings["fL2TimeInterval"] < 60 or int(self.l2TimeIntervalLineEdit.text()) < 60:
+        if ConfigFile.settings["fL2TimeInterval"] < 60:
             print('###### Ensemble length is too short. Adjusting to 60 seconds.')
             ConfigFile.settings["fL2TimeInterval"] = 60
         self.l2TimeIntervalLineEdit.setText(str(ConfigFile.settings["fL2TimeInterval"]))
