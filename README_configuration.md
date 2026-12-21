@@ -467,7 +467,8 @@ Plotting is time and memory intensive, and can also add significant time to PDF 
 ## Level 1BQC Processing
 
 Further quality control filters are applied to data prior to L2 ensemble binning and reflectance
-calculation.
+calculation. As noted below, the Spectral Outlier ("sigma") Filter is highly sensitive to file duration, 
+and optimized for **hourly files**.
 
 Individual spectra may be filtered out for:
 
@@ -483,12 +484,14 @@ Individual spectra may be filtered out for:
     - Default Min: 20 deg (Zhang et al 2017); Default Max: 60 deg (Brewin et al. 2016)
 
 - **Spectral Outlier Filter**: may be applied to remove noisy data prior to binning. This simple filter examines only
-    the spectra of Es, Li, and Lt from 400 - 700 nm, above which the data are noisy in both devices. Using the standard
-    deviation of the normalized spectra for the entire sample ensemble, together with a multiplier to establish an
+    the spectra of Es, Li, and Lt from 400 - 700 nm, above which the data are noisy. Using the standard
+    deviation ("sigma") of the spectra normalized to their peak for the entire file, together with a sigma-multiplier to establish an
     "envelope" of acceptable values, spectra with data outside the envelop in any band are rejected. Currently, the
     arbitrary filter factors are 5.0 for Es, 8.0 for Li, and 3.0 for Lt. Results of spectral filtering are saved as
     spectral plots in [output_directory]/Plots/L1BQC_Spectral_Filter. The filter can be optimized by studying these
-    plots for various parameterizations of the filter.
+    plots for various parameterizations of the filter. It is important to note that this filter is highly sensitive to the
+    file duration, and is optimized for **hourly files**. Longer files will contain larger changes in solar zenith angle, and
+    likely sea and sky conditions, that will make the filter less sensitive.
 
 - **Meteorological flags**: based on **(Ruddick et al. 2006, Mobley, 1999, Wernand et al. 2002, Garaba et al. 2012,
     Vandenberg 2017)** can be optionally applied to screen for undesirable data. Specifically, data are filtered for:
@@ -517,13 +520,14 @@ Individual spectra may be filtered out for:
 
 ## Level 2 Processing
 
-Data are averaged within optional time interval ensembles prior to calculating the remote sensing
+Data are averaged within time interval ensembles prior to calculating the remote sensing
 reflectance within each ensemble. A typical field collection file for the SunTracker is one hour, and the
 optimal ensemble periods within that hour will depend on how rapidly conditions and water-types are changing, as well as
- the instrument sampling rate. While the use of ensembles is optional (set this to 0 to avoid averaging), it is highly
- recommended, as it allows for the statistical analysis required for Percent Lt calculation (radiance acceptance
- fraction; see below) within each ensemble, rather than %Lt across an entire (e.g. one hour) collection, and it also
- improves radiometric uncertainty estimation.
+the instrument sampling rate. The use of ensembles is required, as it allows for the estimation of environmental 
+perturbation in the end-to-end uncertainty budget. For context, the typical acquisition rate of RAMSES, HyperOCR, and DALEC
+systems is ~6 spectra/min, ~40-150 spectra/min, and ~150-250 spectra/min, depending on integration times. Considering we match
+timestamps to the slowest radiometric data (Lt) in L1B, this should provide approximately 30, 175, and 750 spectra per 5-minute
+ensemble, not considering prior data losses from QC at lower levels.
 
 ### L2 Ensembles
 
@@ -535,7 +539,7 @@ optimal ensemble periods within that hour will depend on how rapidly conditions 
 
 - **Ensemble Interval** can be set to the user's requirements depending on sampling conditions and instrument rate, however
     we strongly recommend 5-minute ensembles, particularly with instruments that sample more slowly (i.e., TriOS RAMSES).
-    (**default 300 sec; minimum 60 sec**). The ensemble period is required for estimating environmental perturbations and
+    (**default 300 sec; minimum 60 sec**). The ensemble is required for estimating environmental perturbations and
     is used in calculating the average and standard deviation in ir/radiances and reflectances after applying (when set)
     the lowest percentile of Lt(780) (glitter correction) filter as defined below. 
 
