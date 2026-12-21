@@ -1178,7 +1178,7 @@ class ProcessL2:
             satellite_bands['Sentinel3'] = Weight_RSR.Sentinel3Bands()
 
         satellite_slice = {satellite: {k: convolve_to_satellite[satellite](sliceData) for k, sliceData in data_slice.items()}
-                            for satellite in convolve_to_satellite}
+            for satellite in convolve_to_satellite}
 
         # %% Get indexes (y) of N darkest Lt frames
         # Default to all indexes if no LT data or percent_lt is not enabled

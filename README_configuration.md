@@ -533,19 +533,20 @@ optimal ensemble periods within that hour will depend on how rapidly conditions 
     If this option is deselected, all automated data (underway and on station) will be included in the ensemble processing.
     Ancillary file should include lines for both the start and stop times of the station for proper interpolation in L1B.
 
-- **Ensemble Interval** can be set to the user's requirements depending on sampling conditions and instrument rate
-    (**default 300 sec**). Setting this to zero avoids temporal bin-averaging, preserving the common timestamps
-    established in L1B. Processing the data without ensenble averages can be very slow, as the reflectances are
-    calculated for each spectrum collected (i.e. nominally every 3.3 seconds of data for HyperSAS). The ensemble period
-    is used to process the spectra within the lowest percentile of Lt(780) as defined/set below. The ensemble average
-    spectra for Es, Li, and Lt is calculated, as well as variability in spectra within the ensemble, which is used to
-    help estimate sample uncertainty.
+- **Ensemble Interval** can be set to the user's requirements depending on sampling conditions and instrument rate, however
+    we strongly recommend 5-minute ensembles, particularly with instruments that sample more slowly (i.e., TriOS RAMSES).
+    (**default 300 sec; minimum 60 sec**). The ensemble period is required for estimating environmental perturbations and
+    is used in calculating the average and standard deviation in ir/radiances and reflectances after applying (when set)
+    the lowest percentile of Lt(780) (glitter correction) filter as defined below. 
 
 - **Percent Lt Calculation** Data are optionally limited to the darkest percentile of Lt data at 780 nm within the
-    sampling interval (if binning is performed; otherwise across the entire file) to minimize the effects of surface
-    glitter from capillary waves. The percentile chosen is sensitive to the sampling rate. The 5% default recommended in
-    Hooker et al. 2002 was devised for a multispectral system with rapid sampling rate.
-    - **Default**: 5 % (Hooker et al. 2002, Zibordi et al. 2002, Hooker and Morel 2003); <10% (IOCCG Draft Protocols).
+    sampling ensemble to minimize the effects of surface glitter from capillary waves. The percentile chosen is sensitive 
+    to the sampling rate. The 5% default recommended in Hooker et al. 2002 was devised for a multispectral system with rapid 
+    sampling rate, so here we use 10% for (slower) hyperspectral instruments as the default. To perform robust statistics, 
+    at least 3 spectra are required in the ensemble. Therefore, if the glitter filter is too aggressive and results in fewer than 
+    3 spectra, it will iterate by 10% with a warning until >3 spectra result. 
+
+    - **Default**: 10 % (Hooker et al. 2002, Zibordi et al. 2002, Hooker and Morel 2003); <10% (IOCCG Draft Protocols).
 
 ### L2 Sky/Sunglint Correction (rho) and NIR correction
 
