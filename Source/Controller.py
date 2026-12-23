@@ -922,7 +922,7 @@ class Controller:
                     # For TriOS, need to parse the L1A names, not L0
                     fileName = os.path.join('L1A',f'{os.path.splitext(inFileName)[0]}'+'.hdf')
                 elif ConfigFile.settings["SensorType"].lower() == 'sorad':
-                    fileName = os.path.join('L1A', fp.split('/')[-1][0:-7] + '_L1A.hdf')
+                    fileName = os.path.join('L1A', os.path.split(fp)[1][0:-7] + '_L1A.hdf')
                 else:
                     # Going from L0 to L1A, need to account for the underscore
                     fileName = os.path.join('L1A',f'{os.path.splitext(inFileName)[0]}'+'_L1A.hdf')
