@@ -955,6 +955,9 @@ class ProcessL1aqc:
         # rather than indexed values gleaned from SATNAV, since they have not yet been interpolated in time.
         # Interpolating them first would introduce error.
         if node is not None and int(ConfigFile.settings["bL1aqcFilterRelAz"]) == 1:
+            if relAz is None:
+                logging.writeLogFileAndPrint("No relative solar azimuth data found. Filtering on relative solar azimuth failed.")
+                return None
             logging.writeLogFileAndPrint("Filtering file for bad Relative Solar Azimuth")
             logging.writeLogFileAndPrint(f"    Source of Relative Solar Azimuth data: {relAzSource}")
 
