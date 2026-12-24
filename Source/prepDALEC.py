@@ -13,6 +13,8 @@
 """
 
 import argparse
+import os
+
 import pandas as pd
 
 
@@ -51,7 +53,7 @@ def split_csv_hourly(input_file, output_prefix):
 
     #step 0: Initialization
     print("---- Initializing Data...")
-    output_prefix += f"/{input_file.split('/')[-1][0:8]}"
+    output_prefix = os.path.join(output_prefix, os.path.basename(input_file)[0:8])
     csv_data_line_number, header = find_line_number(input_file)
     if csv_data_line_number is None:
         return

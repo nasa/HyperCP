@@ -68,7 +68,7 @@ class ProcessL1aTriOS:
                     return fileDesignation, matchType
 
                 try:
-                    a_name, a_type = parse_filename(file.split('/')[-1])
+                    a_name, a_type = parse_filename(os.path.basename(file))
                 except IndexError:
                     print(f'Full path file: {file}')
                     print("  ERROR: no identifier recognized in TRIOS L0 file name" )
@@ -100,7 +100,7 @@ class ProcessL1aTriOS:
                 root.attributes["SATPYR_UNITS"] = "count"
                 root.attributes["PROCESSING_LEVEL"] = "1a"
 
-                ffp = [s for s in fp if a_name in s]
+                ffp = [s for s in fp if a_name in os.path.basename(s)]
                 # root.attributes["RAW_FILE_NAME"] = str(ffp)
                 # NOTE: This only reflects one of three raw files
                 root.attributes["RAW_FILE_NAME"] = os.path.split(ffp[0])[-1]
@@ -147,7 +147,7 @@ class ProcessL1aTriOS:
                     # new_name = file.split('/')[-1].split('.mlb')[0].split(f'SAM_{name}_RAW_SPECTRUM_')[1]
                     # NOTE: For caps-on darks, we require a 4-digit station number plus 'S' or 'D' for light or dark, respectively
                     # If this is a stationcast type filename, append the start time from the data:
-                    if (re.search(r'\d{4}[DSR]', file.split('/')[-1]) is not None) or (a_type == 'stationcast'):
+                    if (re.search(r'\d{4}[DSR]', os.path.basename(file)) is not None) or (a_type == 'stationcast'):
                         new_name = str(start)+'_'+new_name
                 except IndexError as err:
                     logging.writeLogFileAndPrint(f"Error in naming of Raw files {err}")
