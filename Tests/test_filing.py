@@ -241,7 +241,7 @@ class TestZhangHTTP(unittest.TestCase):
             with TemporaryDirectory() as directory:
                 target = Path(directory) / 'database.nc'
                 url = f'http://127.0.0.1:{server.server_port}/redirect'
-                filing._download_zhang_file(target, url, hashlib.md5(body).hexdigest())
+                filing._download_zhang_file(target, url, hashlib.md5(body, usedforsecurity=False).hexdigest())
                 self.assertEqual(target.read_bytes(), body)
                 self.assertEqual(list(Path(directory).iterdir()), [target])
             self.assertEqual(seen, ['/redirect', '/database'])
