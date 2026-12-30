@@ -93,52 +93,6 @@ class readSB:
         self.err_suffixes      = ['_cv', '_sd', '_se', '_unc','_bincount']
 
         end_header             = False
-        #utility functions put here instead of outside of class because it was making it very hard to import into other classes/packages
-        def is_number(s):
-
-            """
-            is_number determines if a given string is a number or not, does not handle complex numbers
-            returns True for int, float, or long numbers, else False
-            syntax: is_number(str)
-            """
-
-            try:
-                float(s) # handles int, long, and float, but not complex
-            except ValueError:
-                return False
-            return True
-
-        #==========================================================================================================================================
-        def is_int(s):
-
-            """
-            is_int determines if a given string is an integer or not, uses int()
-            returns True for int numbers, else False
-            syntax: is_int(str)
-            """
-
-            try:
-                int(s) # handles int
-            except ValueError:
-                return False
-            return True
-
-        #==========================================================================================================================================
-        def doy2mndy(yr, doy):
-
-            """
-            doy2mndy returns the month and day of month as integers
-            given year and julian day
-            syntax: [mn, dy] = doy2mndy(yr, doy)
-            """
-
-            from datetime import datetime
-
-            dt = datetime.strptime('{:04d}{:03d}'.format(yr,doy), '%Y%j')
-
-            return int(dt.strftime('%m')),int(dt.strftime('%d'))
-
-
 
         try:
             fileobj = open(self.filename,'r')
@@ -279,8 +233,8 @@ class readSB:
             if end_header and line:
                 try:
                     for var,dat in zip(_vars,re.split(delim,line)):
-                        if is_number(dat):
-                            if is_int(dat):
+                        if self.is_number(dat):
+                            if self.is_int(dat):
                                 dat = int(dat)
                             else:
                                 dat = float(dat)
@@ -314,6 +268,51 @@ class readSB:
             self.variables = OrderedDict(zip(_vars,_vars))
 
         return
+
+#==========================================================================================================================================
+    #utility functions put here instead of outside of class because it was making it very hard to import into other classes/packages
+    @staticmethod
+    def is_number(s):
+
+        """
+        is_number determines if a given string is a number or not, does not handle complex numbers
+        returns True for int, float, or long numbers, else False
+        syntax: is_number(str)
+        """
+
+        try:
+            float(s) # handles int, long, and float, but not complex
+        except ValueError:
+            return False
+        return True
+
+    @staticmethod
+    def is_int(s):
+
+        """
+        is_int determines if a given string is an integer or not, uses int()
+        returns True for int numbers, else False
+        syntax: is_int(str)
+        """
+
+        try:
+            int(s) # handles int
+        except ValueError:
+            return False
+        return True
+
+    @staticmethod
+    def doy2mndy(yr, doy):
+
+        """
+        doy2mndy returns the month and day of month as integers
+        given year and julian day
+        syntax: [mn, dy] = doy2mndy(yr, doy)
+        """
+
+        dt = datetime.strptime('{:04d}{:03d}'.format(yr,doy), '%Y%j')
+
+        return int(dt.strftime('%m')),int(dt.strftime('%d'))
 
 #==========================================================================================================================================
     #fractional seconds can have anywhere from 1 to 6 digits, but datetime will prepend 0s to number until it is 6 digits for some reason
@@ -447,8 +446,8 @@ class readSB:
 
         elif 'date_time' in self.data:
 
-            for i in self.data('date_time'):
-                da = re.search(r"{(\d{4})-(\d{2})-(\d{2})}\s(\d{1,2})\:(\d{2})\:(\d{2})(\.\d{1,6})?", i)
+            for i in self.data['date_time']:
+                da = re.search(r"(\d{4})-(\d{2})-(\d{2})\s(\d{1,2})\:(\d{2})\:(\d{2})(\.\d{1,6})?", i)
                 try:
                     if (da.group(7) is not None):
                         millisecond = da.group(7).replace(".","")
@@ -475,7 +474,7 @@ class readSB:
             second = [str(x).split('.')[0] for x in self.data['second']]
             millisecond = [self.millisecondToMicrosecond(str(x).split('.')[1]) if '.' in str(x) else 0 for x in self.data['second']]
             for y,sdy,h,mn,s, ms in zip(self.data['year'], self.data['sdy'], self.data['hour'], self.data['minute'], second, millisecond):
-                [m,d] = doy2mndy(y,sdy)
+                [m,d] = self.doy2mndy(y,sdy)
                 try:
                     dt.append(datetime(int(y), \
                                        int(m), \
@@ -483,7 +482,7 @@ class readSB:
                                        int(h), \
                                        int(mn), \
                                        int(s),
-                                       int(millisecond)))
+                                       int(ms)))
                 except:
                     raise ValueError('year/sdy/hour/minute/second fields not formatted correctly; unable to parse in file: {:}'.format(self.filename))
                     return
@@ -493,7 +492,7 @@ class readSB:
              'time'   in self.data:
 
             for y,sdy,t in zip(self.data['year'], self.data['sdy'], self.data['time']):
-                [m,d] = doy2mndy(y,sdy)
+                [m,d] = self.doy2mndy(y,sdy)
                 ti = re.search(timeRegex, t)
                 try:
                     if (ti.group(4) is not None):
@@ -515,9 +514,9 @@ class readSB:
         elif 'start_date' in self.headers and \
              'time'   in self.data:
 
-            da = re.search(timeRegex, self.headers['start_date'])
+            da = re.search(dateRegex, self.headers['start_date'])
             for t in self.data['time']:
-                ti = re.search(dateRegex, t)
+                ti = re.search(timeRegex, t)
                 try:
                     if (ti.group(4) is not None):
                         millisecond = ti.group(4).replace(".","")
@@ -596,7 +595,7 @@ class readSB:
              'minute' in self.data:
 
             for y,sdy,h,mn in zip(self.data['year'], self.data['sdy'], self.data['hour'], self.data['minute']):
-                [m,d] = doy2mndy(y,sdy)
+                [m,d] = self.doy2mndy(y,sdy)
                 try:
                     dt.append(datetime(int(y), \
                                        int(m), \
@@ -646,7 +645,7 @@ class readSB:
              'hour'   in self.data:
 
             for y,sdy,h in zip(self.data['year'], self.data['sdy'], self.data['hour']):
-                [m,d] = doy2mndy(y,sdy)
+                [m,d] = self.doy2mndy(y,sdy)
                 try:
                     dt.append(datetime(int(y), \
                                        int(m), \
@@ -676,7 +675,7 @@ class readSB:
 
         elif 'date'   in self.data:
 
-            for d in zip([str(de) for de in self.data['date']]):
+            for d in [str(de) for de in self.data['date']]:
                 da = re.search(dateRegex, d)
                 try:
                     dt.append(datetime(int(da.group(1)), \
@@ -693,7 +692,7 @@ class readSB:
              'sdy'    in self.data:
 
             for y,sdy in zip(self.data['year'], self.data['sdy']):
-                [m,d] = doy2mndy(y,sdy)
+                [m,d] = self.doy2mndy(y,sdy)
                 try:
                     dt.append(datetime(int(y), \
                                        int(m), \
@@ -783,7 +782,7 @@ class readSB:
             self.data[var_name] = deepcopy(self.empty_col)
 
         #save data to column and row
-        if is_number(self.data[var_name][irow]):
+        if self.is_number(self.data[var_name][irow]):
             if overwrite:
                 self.data[var_name][irow] = var_value
             else:
@@ -833,7 +832,7 @@ class readSB:
 
             for var in self.data:
 
-                if is_number(self.data[var][i]):
+                if self.is_number(self.data[var][i]):
                     if float(self.data[var][i]) == float(self.missing) or isnan(float(self.data[var][i])):
                         row_ls.append(str(self.missing))
                     else:
